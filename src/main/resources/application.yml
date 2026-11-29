@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: smartchef
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smartchef}
+    username: ${DB_USER:smartchef}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate          # el esquema lo define schema.sql; Hibernate solo lo comprueba
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Europe/Madrid
+  sql:
+    init:
+      mode: always                # ejecuta schema.sql y data.sql (idempotentes) en cada arranque
+      encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    time-zone: Europe/Madrid
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 60
+  storage:
+    dir: ${APP_STORAGE_DIR:./uploads}
+  scheduling:
+    enabled: true
+    caducidad-cron: "0 0 9 * * *"          # cada día a las 09:00
+    resumen-semanal-cron: "0 0 9 * * MON"  # cada lunes a las 09:00
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    es.safareyes.smartchef: INFO

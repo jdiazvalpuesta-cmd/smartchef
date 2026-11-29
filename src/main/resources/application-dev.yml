@@ -1,0 +1,10 @@
+# Perfil de desarrollo: SPRING_PROFILES_ACTIVE=dev
+# Cron cortos para poder probar las tareas programadas sin esperar.
+app:
+  scheduling:
+    caducidad-cron: "0 * * * * *"        # cada minuto
+    resumen-semanal-cron: "30 * * * * *" # cada minuto, en el segundo 30
+
+logging:
+  level:
+    es.safareyes.smartchef: DEBUG

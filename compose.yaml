@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smartchef-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartchef
+      POSTGRES_USER: ${DB_USER:-smartchef}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el fichero .env}
+      TZ: Europe/Madrid
+      PGTZ: Europe/Madrid
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartchef-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-smartchef} -d smartchef"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  smartchef-data:
